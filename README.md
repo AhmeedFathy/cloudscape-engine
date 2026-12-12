@@ -6,6 +6,20 @@ A real-time 3D event website. One continuous scroll flies from above the clouds,
 
 Built for Cloudscape (client project) by [Ahmed Fathy Hussien](https://github.com/AhmeedFathy), directing AI coding agents (Claude Code and Codex) and reviewing every change. This repository is a public copy of the engine, the site shell, the Blender build scripts and the test harness. Deployment settings and project planning stay in the private working repository.
 
+## Live site
+
+<p align="center">
+  <img src="media/cloudscape-clouds.gif" alt="Flying through the clouds to the portal" width="49%">
+  <img src="media/cloudscape-party.gif" alt="Descending into the Cloud 001 party" width="49%">
+</p>
+
+| | |
+|---|---|
+| ![Hero](media/hero.jpg) | ![Clouds](media/clouds.jpg) |
+| ![Descent](media/descent.jpg) | ![Party](media/party.jpg) |
+
+Live: https://cloudscape-creates.com/
+
 ## What's interesting here
 
 - **Custom rendering pipeline on three.js.** Volumetric clouds are ray-marched in a fullscreen pass from 3D noise (value fbm plus Worley) and composited against the scene's depth buffer, so clouds wrap around the stage and the people instead of being painted on top. HDR bloom runs in linear light before ACES tone mapping, followed by grain and dithering.
