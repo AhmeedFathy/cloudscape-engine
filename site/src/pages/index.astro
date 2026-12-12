@@ -1,0 +1,23 @@
+---
+// Home: the unchanged 3D journey. <head> mirrors engine/index.html; the big stylesheet is read from it at build time
+// (single source of truth) and emitted untouched, so Astro does not scope or rewrite it.
+import engineHtml from '../../../engine/index.html?raw';
+import journey from '../../../engine/journey.html?raw';
+const css = engineHtml.match(/<style>\n([\s\S]*?)<\/style>/)[1];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style is:inline>body{margin:0}</style>
+<title>Cloudscape — Sky Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style is:inline set:html={'\n' + css}></style>
+</head>
+<body>
+<Fragment set:html={journey} />
+<script>import '../../../engine/src/main.js';</script>
+</body>
+</html>

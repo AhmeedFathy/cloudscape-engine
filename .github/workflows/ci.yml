@@ -1,0 +1,73 @@
+name: CI
+
+# Every push builds the single-file engine and the Astro site.
+# The full scroll check (headless Chrome, software WebGL) takes about an hour on a GitHub runner, so it runs on demand.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md']
+  pull_request:
+    paths-ignore: ['**/*.md']
+  workflow_dispatch:
+    inputs:
+      checks:
+        description: 'Also run the headless-Chrome scroll check (about an hour)'
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies (npm workspaces, engine + site)
+        run: npm ci
+
+      - name: Build Cloudscape-Engine.html
+        working-directory: engine
+        run: npm run build:demo
+
+      - name: Build the Astro site
+        run: npm run build -w site
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine
+          path: Cloudscape-Engine.html
+          retention-days: 14
+
+  checks:
+    if: github.event_name == 'workflow_dispatch' && inputs.checks
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CI: 'true'
+      CLOUDSCAPE_CLOUD_SCALE: '0.25'  # runners have no GPU; this lowers render cost only, not the assertions
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine
+
+      - name: Chrome
+        run: echo "CHROME_PATH=$(which google-chrome)" >> "$GITHUB_ENV" && google-chrome --version
+
+      - name: Scroll check (engine build)
+        run: |
+          echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+          CLOUDSCAPE_FILE=Cloudscape-Engine.html TMPDIR=$RUNNER_TEMP node tools/check-scroll.cjs

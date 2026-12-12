@@ -1,0 +1,7 @@
+{
+  "name": "cloudscape",
+  "private": true,
+  "workspaces": ["engine", "site"],
+  "overrides": { "vite": "8.4.0" },
+  "engines": { "node": ">=22.23.4" }
+}

@@ -1,0 +1,121 @@
+
+<canvas id="sky" class="bg" aria-hidden="true"></canvas>
+<canvas id="dust" class="bg" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#takeoff">CLOUDSCAPE</a>
+  <nav class="links mono" aria-label="Sections"><a href="#experiences">Experiences</a><a href="#afterglow">Afterglow</a><a href="#community">Community</a><a href="#next-flight">Next flight</a></nav>
+  <details class="chapter-menu"><summary class="mono">Chapters</summary><nav aria-label="Chapter menu"></nav></details><button class="proto mono" id="motion" type="button"></button>
+</header>
+
+<nav class="rail mono" aria-label="Chapters">
+  <a href="#takeoff"><span>Takeoff</span><i></i>01</a>
+  <a href="#feeling"><span>The feeling</span><i></i>02</a>
+  <a href="#experiences"><span>Experiences</span><i></i>03</a>
+  <a href="#afterglow"><span>Afterglow</span><i></i>04</a>
+  <a href="#community"><span>Community</span><i></i>05</a>
+  <a href="#next-flight"><span>Next flight</span><i></i>06</a>
+</nav>
+
+<div class="hud mono" aria-hidden="true">
+  <span><b id="hudCam">CAM_TAKEOFF</b></span>
+  <span>Height <span id="hudAlt">+0.00</span> · Lens <span id="hudLens">—</span></span>
+  <span class="sig" id="hudNote">Takeoff sequence</span>
+</div>
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+
+<dialog id="flight" aria-labelledby="flightName"><div class="dive" id="dive" aria-hidden="true"><div class="dv-l" id="dvArr"><div class="dv-w" id="dvBgW"><img alt="" draggable="false"></div><div class="dv-w dv-bm" id="dvBmW"><i></i><i></i><i></i></div><div class="dv-w" id="dvFgW"><img alt="" draggable="false"></div></div><div class="dv-fog" id="dvFog"></div></div><div class="flightCaption"><span class="mono" id="flightKicker">Cloudscape / Free flight</span><h2 id="flightName"></h2><button class="btn" id="land">Return to experiences</button></div><div class="mono" id="dvHint" aria-hidden="true">Drag to look · W A S D or arrows to walk · Shift to hurry</div></dialog><main>
+  <section class="s s1" id="takeoff" data-cam="CAM_TAKEOFF">
+    <div class="corner-tl mono"><span>Takeoff</span><button class="replay mono" id="replay" type="button">Play the whole journey ↓</button></div>
+    <div class="in">
+      <h1 class="shadow" style="margin:0">
+        <span class="t1 wide" style="display:block">Cloudscape</span>
+        <span class="t2 ser" style="display:block">There's a party under the clouds<b>.</b></span>
+      </h1>
+      <div class="row">
+        <a class="btn" id="enterSky" href="#feeling">Find the way down <span aria-hidden="true">→</span></a>
+        <div class="meta mono"><span>Scroll to rise</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s2" id="feeling" data-cam="CAM_FEELING">
+    <div class="in">
+      <span class="tag mono rv">02 · The feeling</span>
+      <div class="words shadow" style="margin-top:22px">
+        <span class="w wide rv" style="--dx:-8">Look</span>
+        <span class="w wide rv" style="--dx:10">for</span>
+        <span class="w wide rv" style="--dx:-5">the</span>
+        <span class="w rv" style="--dx:14">glow.</span>
+      </div>
+      <div class="side rv">
+        <p>Somewhere in the deck, the clouds are lit from below.</p>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="horizon-gap" aria-hidden="true"></div>
+
+  <section class="s s3" id="experiences" data-cam="CAM_EXPERIENCES">
+    <div class="in">
+      <div class="head">
+        <div class="rv"><span class="tag mono">03 · Experiences</span><h2 class="wide shadow" style="margin-top:14px">Three flights. <span class="ser">One goes down.</span></h2></div>
+        <p class="rv">Two stay in the sky. Pick The Canyon to drop through.</p>
+      </div>
+      <div class="posters rv" id="posters"></div>
+    </div>
+  </section>
+
+  <div class="afterglow-gap" aria-hidden="true"></div>
+
+  <section class="s s4" id="afterglow" data-cam="CAM_AFTERGLOW">
+    <div class="in">
+      <span class="tag mono rv">04 · Afterglow</span>
+      <h2 class="wide shadow rv" style="margin-top:18px">Last light<span class="ser">on the horizon.</span></h2>
+      <div class="light-controls rv" role="group" aria-label="Afterglow lighting">
+        <button type="button" data-light="0" aria-pressed="true">Silver hour</button>
+        <button type="button" data-light="1" aria-pressed="false">Blue hour</button>
+        <button type="button" data-light="2" aria-pressed="false">Nightfall</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="community-gap" aria-hidden="true"></div>
+
+  <section class="s s5" id="community" data-cam="CAM_COMMUNITY">
+    <div class="in">
+      <span class="tag mono rv">05 · Community</span>
+      <h2 class="wide shadow rv" style="margin-top:18px">Come as you are.</h2>
+      <p class="sub shadow rv">A sky full of signals. Leave a light beside ours.</p><div class="signals" aria-hidden="true"></div><button class="btn" id="signal">Leave a light</button><p id="signalStatus" class="mono" role="status"></p></div>
+  </section>
+
+  <div class="closing-gap" aria-hidden="true"></div>
+
+  <section class="s s6" id="next-flight" data-cam="CAM_NEXTFLIGHT">
+    <div class="in">
+      <span class="tag mono rv">06 · Next flight</span>
+      <h2 class="wide shadow rv" style="margin-top:18px">The door <span class="ser">stays open.</span></h2>
+      <div class="ctas rv"><a class="btn" href="#experiences">Choose a flight <span aria-hidden="true">→</span></a><a class="btn ghost" href="#takeoff">Back to takeoff</a></div>
+      
+    </div>
+  </section>
+
+  <div class="descent-gap" aria-hidden="true"></div>
+
+  <section class="s s7" id="below" data-cam="CAM_BELOW">
+    <div class="in">
+      <span class="tag mono">07 · Under the clouds</span>
+      <h2 class="wide shadow">You found it.</h2>
+      <div class="ctas"><button class="btn" id="walkIn" type="button" hidden>Walk in <span aria-hidden="true">→</span></button><a class="btn ghost" href="#takeoff">Back to the sky</a></div>
+    </div>
+  </section>
+</main>
+<div id="belowImg" aria-hidden="true"></div>
+<div id="belowFog" aria-hidden="true"></div>
+
+<footer>
+  <div class="mark" aria-hidden="true">CLOUDSCAPE</div>
+  <div class="row mono"><span>Cloudscape</span><span>Sky atlas</span></div>
+</footer>
